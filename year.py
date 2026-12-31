@@ -3,6 +3,26 @@ from flask import Flask, render_template_string
 app = Flask(__name__)
 
 # ==========================================
+# 🌐 사이트 기본 정보
+# ==========================================
+
+# 브라우저 탭 제목
+SITE_TITLE = "Happy New Year 2027"
+
+# SNS 공유 제목
+OG_TITLE = "🎆 Happy New Year 2027"
+
+SITE_DESCRIPTION = (
+    "2027년 새해 복 많이 받아! 🎉 " "너를 위해 준비한 특별한 새해 선물 💖"
+)
+
+# 🌐 Vercel 배포 주소
+SITE_URL = "http://127.0.0.1:5000"
+
+# 💬 카카오톡 / 인스타그램 공유 이미지
+OG_IMAGE = SITE_URL + "/static/newyear-preview.png"
+
+# ==========================================
 # 🎆 HAPPY NEW YEAR 2027
 # 친구에게 보내는 특별한 새해 축하 사이트
 # ==========================================
@@ -39,7 +59,80 @@ HTML = r"""
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Happy New Year 2027 🎆</title>
+    <!-- ================================== -->
+    <!-- 🌐 브라우저 탭 제목 -->
+    <!-- ================================== -->
+
+    <title>{{ site_title }}</title>
+
+    <!-- ================================== -->
+    <!-- 🎆 브라우저 탭 아이콘 -->
+    <!-- ================================== -->
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="{{ url_for('static', filename='favicon.png', v='3') }}"
+    >
+
+    <!-- ================================== -->
+    <!-- 💬 카카오톡 / SNS 공유 미리보기 -->
+    <!-- ================================== -->
+
+    <meta
+        name="description"
+        content="{{ site_description }}"
+    >
+
+    <meta property="og:type" content="website">
+
+    <meta
+        property="og:title"
+        content="{{ og_title }}"
+    >
+    
+    <meta
+        property="og:description"
+        content="{{ site_description }}"
+    >
+
+    <meta
+        property="og:url"
+        content="{{ site_url }}"
+    >
+
+    <meta
+        property="og:image"
+        content="{{ og_image }}"
+    >
+
+    <meta
+        property="og:image:alt"
+        content="2027년 새해 축하 이미지"
+    >
+
+    <meta property="og:locale" content="ko_KR">
+
+    <!-- ================================== -->
+    <!-- 📱 추가 SNS 미리보기 설정 -->
+    <!-- ================================== -->
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta
+        name="twitter:title"
+        content="{{ og_title }}"
+    >
+
+    <meta
+        name="twitter:description"
+        content="{{ site_description }}"
+    >
+
+    <meta
+        name="twitter:image"
+        content="{{ og_image }}"
+    >
 
     <style>
         * {
@@ -807,8 +900,14 @@ def home():
         main_message=MAIN_MESSAGE,
         letter_title=LETTER_TITLE,
         letter_message=LETTER_MESSAGE.strip(),
+        # 🌐 사이트 정보
+        site_title=SITE_TITLE,
+        site_description=SITE_DESCRIPTION,
+        site_url=SITE_URL,
+        og_image=OG_IMAGE,
+        og_title=OG_TITLE,
     )
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)
