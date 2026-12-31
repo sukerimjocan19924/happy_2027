@@ -17,7 +17,7 @@ SITE_DESCRIPTION = (
 )
 
 # 🌐 Vercel 배포 주소
-SITE_URL = "http://127.0.0.1:5000"
+SITE_URL = "https://happy-2027-tau.vercel.app/"
 
 # 💬 카카오톡 / 인스타그램 공유 이미지
 OG_IMAGE = SITE_URL + "/static/newyear-preview.png"
